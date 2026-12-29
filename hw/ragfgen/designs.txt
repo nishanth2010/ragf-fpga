@@ -1,0 +1,8 @@
+luma4 --rho 3/4 --reference order --stages 4 --norm rms --error 0.86 --out-bits 0 0
+chroma8 --rho 3/4 --reference order --stages 8 --norm rms --error 0.66 --range -255 255 --out-bits 2 2
+colour2 --rho 1/2 --reference order --stages 2 --norm rms --error 0.38 --range -255 255 --out-bits 2 2
+mu1_max1 --mu 1 --error 1
+mu1_max4 --mu 1 --error 4
+mu6_rms1 --mu 6 --norm rms --error 1
+mu6_max4 --mu 6 --error 4
+mu3_max2 --mu 3 --error 2

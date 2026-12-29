@@ -1,0 +1,1 @@
+W=$1; rm -rf h_$W; verilator --cc --exe --build -j 2 -O3 --output-split 6000 -CFLAGS -O1 -Wno-fatal -Wno-lint -Wno-MULTIDRIVEN -Wno-UNOPTFLAT --x-initial 0 --x-assign 0 --top-module ragf4_axis --Mdir h_$W s$W/netr.v ram32m.v cells_sim.v ramb_init.v tbn.cpp -o sim > h_$W.log 2>&1; echo $W $?; grep -m5 Error h_$W.log

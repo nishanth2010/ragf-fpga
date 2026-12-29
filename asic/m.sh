@@ -1,0 +1,2 @@
+W=$1;H=$2; mkdir -p a$W; cp ../hw/rtl_half/{util,stage,guide_exp,ragf4,autotab_rom,autotab,ragf4_axis}.v a$W/; cd a$W
+yosys -l y.log -p "read_verilog -sv util.v stage.v guide_exp.v ragf4.v autotab_rom.v autotab.v ragf4_axis.v; chparam -set W $W -set H $H ragf4_axis; hierarchy -check -top ragf4_axis; proc; flatten; opt; memory -nomap; opt_clean; memory_map a:ram_style=distributed; tee -o memdump.txt dump t:\$mem_v2" >/dev/null 2>&1
